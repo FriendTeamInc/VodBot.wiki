@@ -1,9 +1,10 @@
 * [Home](https://github.com/NotQuiteApex/VodBot/wiki/Home)
-* [Commands](https://github.com/NotQuiteApex/VodBot/wiki/Commands)
+* [Getting Started](https://github.com/NotQuiteApex/VodBot/wiki/GettingStarted)
+* Commands
 	* [`init`](https://github.com/NotQuiteApex/VodBot/wiki/cmd.init)
 	* [`pull`/`download`](https://github.com/NotQuiteApex/VodBot/wiki/cmd.pull)
 	* [`stage`](https://github.com/NotQuiteApex/VodBot/wiki/cmd.stage)
 	* [`upload`/`push`](https://github.com/NotQuiteApex/VodBot/wiki/cmd.upload)
 	* [`export`/`slice`](https://github.com/NotQuiteApex/VodBot/wiki/cmd.export)
-* [`Configuration`](https://github.com/NotQuiteApex/VodBot/wiki/Configuration)
-* [`Tips & Tricks`](https://github.com/NotQuiteApex/VodBot/wiki/Tips)
+* [Configuration](https://github.com/NotQuiteApex/VodBot/wiki/Configuration)
+* [Tips & Tricks](https://github.com/NotQuiteApex/VodBot/wiki/Tips)
