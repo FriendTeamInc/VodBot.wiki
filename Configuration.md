@@ -20,7 +20,6 @@ These are all the fields that can be used in the config file, and what they are.
 * `stage_dir`: Full path to where VodBot will store text files of StageData, for use in uploading videos.
 
 ### Example config file
-
 This is the one I use to manage my own VODs/Clips!
 
 ```json
