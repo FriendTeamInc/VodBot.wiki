@@ -18,6 +18,7 @@ These are all the fields that can be used in the config file, and what they are.
 * `clip_dir`: Full path to where Clip files are stored. This should be a safe place!
 * `temp_dir`: Full path to where VodBot will store sections of video to either download or upload. It is recommended this path is on a fast-to-write-to storage device.
 * `stage_dir`: Full path to where VodBot will store text files of StageData, for use in uploading videos.
+
 * Below are files specific to the `vodbot upload` use case. These are specific to a Google Cloud App, you must register your own with Google with the "YouTube Data v3" API, *these should be stored in a secure place.*
     * `youtube_client_path`: Full path to the Client OAuth 2.0 JSON.
     * `youtube_pickle_path`: Full path to where VodBot should store it's session data.
