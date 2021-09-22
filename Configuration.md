@@ -24,7 +24,7 @@ These are all the fields that can be used in the config file, and what they are.
     * `youtube_pickle_path`: Full path to where VodBot should store it's session data.
 
 ### Example config file
-This is the one I use to manage my own VODs/Clips!
+This is the one I use to manage my own VODs/Clips! I use VodBot on Linux, so these paths are POSIX based, but Windows paths can be entered like normal.
 
 ```json
 {
