@@ -11,13 +11,16 @@ These are all the fields that can be used in the config file, and what they are.
     * `streamers`: A list of all the streamers in the video, created when staged.
     * `link`: The link to the twitch of the `streamer`.
     * `links`: A space delimited string of all the links of the streamers, created when staged.
-* Below are files specific to the `vodbot upload` use case. These are specific to a Google Cloud App, you must register your own with Google with the "YouTube Data v3" API, *these should be stored in a secure place.*
-    * `youtube_client_path`: Full path to the Client OAuth 2.0 JSON.
-    * `youtube_pickle_path`: Full path to where VodBot should store it's session data.
+* `stage_upload_delete`: A boolean switch for if staged data should be deleted on a successful upload. By default, this value is true, and will cause stages to be deleted when operation completes successfully.
+* `stage_export_delete`: A boolean switch for if staged data should be deleted on a successful export. By default, this value is true.
+* `ffmpeg_loglevel`: Logging output level of ffmpeg. Default is "warning" for potential issues of outputted file, but can also be "error" for major problems and "fatal" and problems that cause crashes.
 * `vod_dir`: Full path to where VOD files are stored. This should be a safe place!
 * `clip_dir`: Full path to where Clip files are stored. This should be a safe place!
 * `temp_dir`: Full path to where VodBot will store sections of video to either download or upload. It is recommended this path is on a fast-to-write-to storage device.
 * `stage_dir`: Full path to where VodBot will store text files of StageData, for use in uploading videos.
+* Below are files specific to the `vodbot upload` use case. These are specific to a Google Cloud App, you must register your own with Google with the "YouTube Data v3" API, *these should be stored in a secure place.*
+    * `youtube_client_path`: Full path to the Client OAuth 2.0 JSON.
+    * `youtube_pickle_path`: Full path to where VodBot should store it's session data.
 
 ### Example config file
 This is the one I use to manage my own VODs/Clips!
