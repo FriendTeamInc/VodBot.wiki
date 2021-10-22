@@ -2,6 +2,7 @@
 * [Getting Started](https://github.com/NotQuiteApex/VodBot/wiki/GettingStarted)
 * Commands
 	* [`init`](https://github.com/NotQuiteApex/VodBot/wiki/cmd.init)
+	* [`info`](https://github.com/NotQuiteApex/VodBot/wiki/cmd.info)
 	* [`pull`/`download`](https://github.com/NotQuiteApex/VodBot/wiki/cmd.pull)
 	* [`stage`](https://github.com/NotQuiteApex/VodBot/wiki/cmd.stage)
 	* [`upload`/`push`](https://github.com/NotQuiteApex/VodBot/wiki/cmd.upload)
