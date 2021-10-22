@@ -1,4 +1,4 @@
-By default, VodBot loads a JSON formatted configuration file located in a folder dedicated to VodBot in the user's home directory. VodBot handles a lot of functions with default values taken from this config file. A config file and all the necessary directories are created after running `vodbot init`, which you can read about [here](https://github.com/NotQuiteApex/VodBot/wiki/cmd.init).
+By default, VodBot loads a JSON formatted configuration file located in a folder dedicated to VodBot in the user's home directory. VodBot handles a lot of functions with default values taken from this config file. A config file and all the necessary directories are created after running `vodbot init`, which you can read about [here](https://github.com/NotQuiteApex/VodBot/wiki/cmd.init). An example is provided at the bottom of the page.
 
 ## Fields
 These are all the fields that can be used in the config file, and what they are. If you need an example of a full configuration file, there is one provided below.
@@ -48,7 +48,7 @@ This is the one I use to manage my own VODs/Clips!
 ```json
 {
   "twitch_channels": [ "vivicaster",
-    "alkana", "hylianswordsman1"
+    "alkana", "hylianswordsman1",
     "juicibit", "notquiteapex",
     "pissyellowcrocs", "percy_creates"
   ],
@@ -67,7 +67,7 @@ This is the one I use to manage my own VODs/Clips!
     "watch": "Watch streams live at {links}",
     "discord": "Join the Friend Team Inc. Discord: https://discord.gg/v2t6uag",
 	"vodbot": "Stream archived by VodBot: https://github.com/NotQuiteApex/VodBot",
-    "credits": "\n{captions}\n{watch}\n{discord}\n{vodbot}"
+    "credits": "\n{captions}\n{watch}\n{discord}\n{vodbot}",
 	"e": "on {date}\n{credits}"
   },
 

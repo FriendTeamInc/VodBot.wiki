@@ -7,12 +7,18 @@ To install VodBot, clone the repo or download a zip of the repo, and run the com
 To start using VodBot, the program needs to be configured first. Running `vodbot init` will bring up a bunch of dialogue inputs for setting up the program with all the necessary bits. Without doing this, VodBot may exit during any command with errors about an unconfigured configuration file.
 
 # Downloading videos
-Once initialization is finished, videos can be downloaded with the `vodbot pull` or `vodbot download` command. Appending the argument `vods` or `clips` to the command will also only download the respective type of videos from Twitch, or `both` if you want to be explicit. By default, the command `vodbot pull` will download `both` types of videos.
+Once initialization is finished, videos can be downloaded with the `vodbot pull` or `vodbot download` command. If you'd like to just download VODs or Clips, you can run `vodbot pull vods` or `vodbot pull clips` respectively.
 
 If you'd like to get info on a specific Channel, VOD, or Clip, you can run `vodbot info <link_to_item>` and VodBot will show a table of useful information for the requested item. Usually, you'll want the ID from the table for use with VodBot.
 
 # Preparing videos for use
-Once your videos are downloaded, you will need to create a stage for them. You can do this by running `vodbot stage new <video_id>`, with the video ID being the ID of a VOD or Clip.
+Once your videos are downloaded, you will need to create a stage for them. You can do this by running `vodbot stage new <video_id>`, with the video ID being the ID of a VOD or Clip. You can even put in multiple ID's to stitch videos together, although a regular video editor is recommended in place of this as VodBot does not re-encode videos.
+
+When the command is run, a series of questions will be asked, such as title and description of the staged data, and the start and stop timestamps for each videos. Once entered, VodBot will save this entered data and wait for it to be used by exporting or uploading staged data. There will also be a unique four character stage identifier printed.
+
+If you'd like to list all the instances of staged data you have created, simply run `vodbot stage list`. If you want info on a specific instance, run `vodbot stage list <stage_id>`.
+
+If you'd like to remove an instance of staged data, run `vodbot stage rm <stage_id>`.
 
 # Exporting/Uploading videos
 
