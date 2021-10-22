@@ -38,7 +38,7 @@ Info on the various formats VodBot supports:
 * `stage_export_delete`: A boolean switch for if staged data should be deleted on a successful export. By default, this value is true.
 
 ### Uploading
-Below are files specific to the `vodbot upload` use case. These are specific to a Google Cloud App, you must register your own with Google with the "YouTube Data v3" API, *these should be stored in a secure place and never shared.* See [Tips & Tricks](https://github.com/NotQuiteApex/VodBot/wiki/Tips) for more info on setting up YouTube uploading.
+Below are files specific to the `vodbot upload` use case. These are specific to a Google Cloud App, you must register your own with Google with the "YouTube Data v3" API, *these should be stored in a secure place and never shared.* See [Tips & Tricks](https://github.com/NotQuiteApex/VodBot/wiki/Tips#setting-up-uploading) for more info on setting up YouTube uploading.
 * `youtube_client_path`: Full path to the Client OAuth 2.0 JSON.
 * `youtube_pickle_path`: Full path to where VodBot should store it's session data.
 
@@ -77,7 +77,7 @@ This is the one I use to manage my own VODs/Clips!
   "vod_dir": "/mnt/md0/vods",
   "clip_dir": "/mnt/md0/clips",
   "temp_dir": "/root/.vodbot/temp",
-  "stage_dir": "/root/.vodbot/stage",
+  "stage_dir": "/root/.vodbot/stage"
 }
 ```
 

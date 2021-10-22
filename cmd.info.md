@@ -1,6 +1,6 @@
 `vodbot info`
 
-VodBot will query Twitch for info on links provided.
+Queries Twitch for information based on the link/ID provided as an argument.
 
 ## Examples:
 VOD Query:
@@ -16,7 +16,7 @@ At: 2021-10-09T17:44:21Z - For: 14360 seconds
 
 Clip Query:
 ```
-~ $> vodbot info https://clips.twitch.tv/FaithfulPreciousPicklesStoneLightning-9ngsuXcSow8WNfw9
+~ $> vodbot info FaithfulPreciousPicklesStoneLightning-9ngsuXcSow8WNfw9
 
 * VodBot 1.0.0 (c) 2020-21 Logan "NotQuiteApex" Hickok-Dickson *
 Determining type... Querying Clip content for `FaithfulPreciousPicklesStoneLightning-9ngsuXcSow8WNfw9`...
