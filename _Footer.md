@@ -1,3 +1,3 @@
-This project is licensed under the zlib license, copyright Logan "NotQuiteApex" Hickok-Dickson.
+This project is licensed under the zlib license, copyright Logan "NotQuiteApex" Hickok-Dickson. You can read more about the license [here](https://github.com/NotQuiteApex/VodBot/blob/main/LICENSE.md).
 
-If you'd like to support this project, you can donate on my [Ko-fi](https://ko-fi.com/notquiteapex) page.
+If you'd like to support this project and the rest of the stuff I do, you can go to [my website](https://notquiteapex.net) and select one of the support options, or just click the pink sponsor button at the top of the page.
