@@ -1,5 +1,15 @@
 `vodbot stage`
 
-This is the staging functionality of VodBot, making it easy to upload sections of VODs or Clips to YouTube. Running `vodbot stage add <video_id>` will begin the process of staging a VOD or Clip, found by the ID given in the command. You will get prompts for a video title, description, and start and stop times of the video (which defaults to the beginning and end of the video file), as well as who was streaming with the main streamer (entered as comma separated values). You can also avoid the prompts by passing arguments This will print out the data staged, as well as a stage ID. This can be used with the rest of the stage commands. Running `vodbot stage list [stage_id]` will print out all of the current stages, or provided a stage ID will print out info on that specific stage. Running `vodbot stage edit <stage_id>` will allow you to edit an existing stage. This will change the stage ID, so keep that in mind. Running `vodbot stage rm <stage_id>` will remove that specific stage.
+This is the staging functionality of VodBot, making it easy to export sections of VODs or Clips, or upload said sections to YouTube.
+
+Running `vodbot stage new <video_id> [video_id ...]` will begin the process of staging VODs or Clips, if provided with at least one ID for a VOD or Clip. There will be prompts for a title, description, and start and stop times for all the videos provided. When finished, VodBot will save the staged data in the configured stage folder. When stages exist, you can [export](https://github.com/NotQuiteApex/VodBot/wiki/cmd.export) or [upload](https://github.com/NotQuiteApex/VodBot/wiki/cmd.upload) with VodBot.
+
+You can also provide all the above parts of a new stage with command line arguments, run `vodbot stage new -h` for info.
+
+Running `vodbot stage list` will print out all of the current stages, and some basic info on each (such as titles and IDs).
+
+Running `vodbot stage list <stage_id>` will print out all info on that specific stage.
+
+Running `vodbot stage rm <stage_id>` will remove that specific stage.
 
 ## Examples:
