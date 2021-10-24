@@ -1,10 +1,5 @@
 A page for miscellaneous things about VodBot that might be useful!
 
-# Setting up uploading
-VodBot does not provide mechanisms to upload to YouTube without any setup. This section will describe some of the necessary steps to set up VodBot's upload capabilities, which is gonna seem pretty advanced. Don't worry though, once the necessary files are downloaded and put away it'll be smooth sailing.
-
-TODO
-
 # Raw Chat Format
 VodBot stores chatlogs in a specific format with the extension `.chat` that (in theory) should be relatively small and easy to compress. While not intended to be human readable, certain aspects can be read relatively easily. This section describes how the file is formatted for use in other programs. Each `.chat` file is delimited by newline characters, null characters, and semicolons.
 

@@ -38,7 +38,7 @@ Info on the various formats VodBot supports:
 * `stage_export_delete`: A boolean switch for if staged data should be deleted on a successful export. By default, this value is true.
 
 ### Uploading
-Below are files specific to the `vodbot upload` use case. These are specific to a Google Cloud App, you must register your own with Google with the "YouTube Data v3" API, *these should be stored in a secure place and never shared.* See [Tips & Tricks](https://github.com/NotQuiteApex/VodBot/wiki/Tips#setting-up-uploading) for more info on setting up YouTube uploading.
+Below are files specific to the `vodbot upload` use case. These are specific to a Google Cloud App, you must register your own with Google with the "YouTube Data v3" API, *these should be stored in a secure place and never shared.*  It should be noted immediately that VodBot cannot upload videos publicly without approval from YouTube, I am working on a solution but VodBot cannot upload to YouTube without limitations currently. Sorry for the inconvience!
 * `youtube_client_path`: Full path to the Client OAuth 2.0 JSON.
 * `youtube_pickle_path`: Full path to where VodBot should store it's session data.
 
