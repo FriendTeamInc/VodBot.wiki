@@ -63,12 +63,12 @@ This is the one I use to manage my own VODs/Clips!
 
   "stage_timezone": "-0400",
   "stage_format": {
-	"captions": "Want to replay chat with video streams? Click the gear, select Subtitles, and select 'English - Chat'.",
+    "captions": "Want to replay chat with video streams? Click the gear, select Subtitles, and select 'English - Chat'.",
     "watch": "Watch streams live at {links}",
     "discord": "Join the Friend Team Inc. Discord: https://discord.gg/v2t6uag",
-	"vodbot": "Stream archived by VodBot: https://github.com/NotQuiteApex/VodBot",
+    "vodbot": "Stream archived by VodBot: https://github.com/NotQuiteApex/VodBot",
     "credits": "\n{captions}\n{watch}\n{discord}\n{vodbot}",
-	"e": "on {date}\n{credits}"
+    "e": "on {date}\n{credits}"
   },
 
   "youtube_client_path": "/root/.vodbot/yt-client.json",
