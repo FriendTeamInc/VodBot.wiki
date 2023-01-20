@@ -11,6 +11,7 @@ This is a list of JSON objects that each contain the following elements:
 * `save_chat`: a boolean, determines whether chat logs will be pulled for this channel.
 
 ### Pull
+This section is related to the pulling of content from Twitch, specifically how the content is pulled and what content is pulled.
 * `save_vods`: a boolean, a master toggle for whether VODs will be pulled for any channel.
 * `save_clips`: a boolean, a master toggle for whether Clips will be pulled for any channel.
 * `save_chat`: a boolean, a master toggle for whether chat logs will be pulled for any channel.
@@ -18,22 +19,23 @@ This is a list of JSON objects that each contain the following elements:
 
 ### Chat
 When possible, VodBot will add chat logs from the stream to the video as subtitles in a separate file (or uploaded to YouTube with the video).
-* `export_format`: a string, the format that the subtitles will be exported as when exporting videos. Can be "raw", "YTT", "RealText", or "SAMI".
-* `message_display_time`: an integer, determines how long in seconds chat messages stay on screen as subtitles.
-* `randomize_uncolored_names`: 
-* `ytt_align`: 
-* `ytt_anchor`: 
-* `ytt_position_x`: 
-* `ytt_position_y`: 
+* `export_format`: a string, the format that the subtitles will be exported as when exporting videos. Can be "raw" or "YTT". Default is "YTT".
+* `message_display_time`: an integer, determines how long in seconds chat messages stay on screen as subtitles. Default is 10.
+* `randomize_uncolored_names`: a boolean, toggles whether uncolored chat members (white) get a random color for the exported chat logs. Default is true.
+* `ytt_align`: a string, sets how the chat log captions are aligned on YouTube. Can be "left", "right", or "center". Default is "left".
+* `ytt_anchor`: an integer, sets the anchor point (origin/offset point) for the chat log captions. Can be any integer from 0 to 8 inclusive. 0 is top left, 1 is top center, 2 is top right, 3 is center left, 4 is true center, 5 is center right, 6 is bottom left, 7 is bottom center, and 8 is bottom right. Default is 6.
+* `ytt_position_x`: an integer, sets the position on the x axis. Can be any integer 0 to 100 inclusive. 0 is toward the left, 100 is toward the right. Default is 0.
+* `ytt_position_y`: an integer, sets the position on the y axis. Can be any integer 0 to 100 inclusive. 0 is toward the bottom, 100 is toward the top. Default is 100.
 
 Info on the various formats VodBot supports:
 * The "raw" format is the most basic export VodBot can do of chat logs, it is how VodBot saves chat logs internally. It is not intended to be human readable, you can read more [here](https://github.com/NotQuiteApex/VodBot/wiki/Tips#raw-chat-format).
-* The "YTT" format is
-* RealText is a markup language style of subtitles, and can be read about [here](http://sites.mpc.com.br/ric/realtext/RealText_tutor.html). It generally has the smallest filesize and preserves chat name colors.
-* SAMI (or Synchronized Accessible Media Interchange) is another markup language for subtitles, you can read about it [here](https://docs.microsoft.com/en-us/previous-versions/windows/desktop/dnacc/understanding-sami-1.0). It is a useful alternative if RealText is not supported for whatever reason.
+* The "YTT" format is also called YouTube Timed Text, and is only unofficially documented [here](https://github.com/arcusmaximus/YTSubConverter/blob/master/ytt.ytt). It supports colors, formatting, and positioning, and is recommended for use with uploading videos.
+* REMOVED/UNIMPLEMENTED AS OF 1.1. RealText is a markup language style of subtitles, and can be read about [here](http://sites.mpc.com.br/ric/realtext/RealText_tutor.html). It generally has the smallest filesize and preserves chat name colors.
+* REMOVED/UNIMPLEMENTED AS OF 1.1. SAMI (or Synchronized Accessible Media Interchange) is another markup language for subtitles, you can read about it [here](https://docs.microsoft.com/en-us/previous-versions/windows/desktop/dnacc/understanding-sami-1.0). It is a useful alternative if RealText is not supported for whatever reason.
 
 
 ### Stage
+
 * `timezone`: a string, timezone of the VODs/Clips, used for description formatting. Must be a UTC string like '+0000' or '-0530'.
 * `description_macros`: a dictionary of strings that can be formatted with special predefined strings, or other strings from the dictionary. The predefined strings are described below.
     * `date`: The date the stream started, formatted as year/month/day.
@@ -45,20 +47,22 @@ Info on the various formats VodBot supports:
 * `delete_on_upload`: a boolean switch for if staged data should be deleted on a successful upload. By default, this value is true.
 
 ### Export
-* `ffmpeg_loglevel`: a string of logging output level of ffmpeg. Default is "warning" for potential issues of outputted file, but can also be "error" for major problems and "fatal" and problems that cause crashes.
-* `video_enable`: a boolean, a toggle for if videos should be exported from staged data.
-* `chat_enable`: a boolean, a toggle for if chat logs should be exported from staged data.
-* `thumbnail_enable`: a boolean, a toggle for if thumbnails should be exported from staged data.
+
+* `ffmpeg_loglevel`: a string of logging output level of ffmpeg. Can be "trace", "debug", "verbose", "info", "warning", "error", "fatal", "panic", and "quiet". Default is "warning".
+* `video_enable`: a boolean, a toggle for if videos should be exported from staged data. Default is true.
+* `chat_enable`: a boolean, a toggle for if chat logs should be exported from staged data. Default is true.
+* `thumbnail_enable`: a boolean, a toggle for if thumbnails should be exported from staged data. Default is true.
 
 ### Upload
-Below are files specific to the `vodbot upload` use case. These are specific to a Google Cloud App, you must register your own with Google with the "YouTube Data v3" API, *these should be stored in a secure place and never shared.*  It should be noted immediately that VodBot cannot upload videos publicly without approval from YouTube, I am working on a solution but VodBot cannot upload to YouTube without limitations currently. Sorry for the inconvience!
-* `chat_enable`: a boolean, a toggle for if chat logs should be uploaded from staged data.
-* `thumbnail_enable`: a boolean, a toggle for if thumbnails should be uploaded from staged data.
+Below are settings specific to the `vodbot upload` use case. VodBot upload cannot function without the correct client JSON, as described for `client_path`, which is not provided by VodBot.
+* `chat_enable`: a boolean, a toggle for if chat logs should be uploaded from staged data. Default is true.
+* `thumbnail_enable`: a boolean, a toggle for if thumbnails should be uploaded from staged data. Default is true.
 * `client_path`: a string, the full path to the Google Client OAuth 2.0 JSON, a file with credentials that allow VodBot to use Google's API.
-* `session_path`: Full path to where VodBot should store it's session JSON data, a file with credentials that allows VodBot to act on your behalf to upload YouTube content.
-* `chunk_size`: an integer, the size of data that VodBot uploads at a time to YouTube. Must be a minimum of 262144, but is recommended to be some larger multiple of this value.
+* `session_path`: a string, the full path to where VodBot should store it's session JSON data, a file with credentials that allows VodBot to act on your behalf to upload YouTube content.
+* `chunk_size`: an integer, the size of data that VodBot uploads at a time to YouTube. Must be a minimum of 262144, but is recommended to be some larger multiple of this value. Default is 262144.
 
 ### Thumbnail
+
 * `enable`: 
 * `canvas_width`: 
 * `canvas_height`: 
@@ -75,6 +79,7 @@ Below are files specific to the `vodbot upload` use case. These are specific to 
 * `games`: 
 
 #### ThumbnailPosition
+
 * `x`: 
 * `y`: 
 * `ox`: 
@@ -82,35 +87,38 @@ Below are files specific to the `vodbot upload` use case. These are specific to 
 * `s`: 
 
 #### ThumbnailIcon
+
 * `ox`: 
 * `oy`: 
 * `s`: 
 * `filepath`: 
 
 ### Webhooks
-* `pull_vod`: 
-* `pull_clip`: 
-* `pull_error`: 
-* `pull_job_done`: 
-* `export_video`: 
-* `export_error`: 
-* `export_job_done`: 
-* `upload_video`: 
-* `upload_error`: 
-* `upload_job_done`: 
-* `vodbot_error`: 
-* `enable`: 
-* `message`: 
-* `avatar_url`: 
-* `username`: 
-* `url`: 
+VodBot can send webhooks to Discord after certain events complete or happen. Settings in this section are used as default for each webhook if not defined in the individual configuration.
+* `pull_vod`: a WebhookBase (see below), sending a webhook after a VOD is successfully pulled.
+* `pull_clip`: a WebhookBase, sending a webhook after a Clip is successfully pulled.
+* `pull_error`: a WebhookBase, sending a webhook after an error has occurred when pulling a video.
+* `pull_job_done`: a WebhookBase, sending a webhook after the pull command completes.
+* `export_video`: a WebhookBase, sending a webhook after a video is successfully exported.
+* `export_error`: a WebhookBase, sending a webhook after an error has occurred when exporting a video.
+* `export_job_done`: a WebhookBase, sending a webhook after the export command completes.
+* `upload_video`: a WebhookBase, sending a webhook after a video is successfully uploaded.
+* `upload_error`: a WebhookBase, sending a webhook after an error has occurred when uploading a video.
+* `upload_job_done`: a WebhookBase, sending a webhook after the upload command completes.
+* `vodbot_error`: a WebhookBase, sending a webhook after a VodBot encounters an error of any kind and exits early.
+* `enable`: a boolean, the master toggle for if webhooks get sent or not. Defaults to false.
+* `message`: a string, the default message that's sent alongside whatever context specific information is sent. Defaults to an empty string.
+* `avatar_url`: a string, the default URL to an image to use for the webhook message's icon/avatar. Defaults to [this icon](https://github.com/FriendTeamInc/VodBot/raw/main/assets/logo.png).
+* `username`: a string, the default username to use for the webhook message. Defaults to "VodBot Webhook".
+* `url`: a string, the default URL to send the webhook to. Defaults to an empty string.
 
 #### WebhookBase
-* `enable`: 
-* `message`: 
-* `avatar_url`: 
-* `username`: 
-* `url`: 
+Each webhook can be individually configured with the same settings as described above.
+* `enable`: a boolean, individual toggle for the webhook. Defaults to true.
+* `message`: a string, defaults to an empty string.
+* `avatar_url`: a string, defaults to an empty string.
+* `username`: a string, defaults to an empty string.
+* `url`: a string, defaults to an empty string.
 
 ### Directories
 Places where VodBot will write or read important info to or from. It's recommended the VOD and Clip directories be on a multidisk array for safe keeping, as these files are massive. The stage and temp directory are recommended to be placed in a scratch directory, since files are written and erased from there a lot. The thumbnail directory is for holding useful assets for generating thumbnails VodBot will make the directories if they are not present.
@@ -214,6 +222,30 @@ Places where VodBot will write or read important info to or from. It's recommend
 			"openfort":  { "ox": 177, "oy": 125, "filepath": "games\\openfortress.png" }
 		}
 	},
+
+  "webhooks": {
+    "pull_vod": {},
+    "pull_clip": {},
+    "pull_error": {},
+    "pull_job_done": {},
+    "export_video": {},
+    "export_error": {},
+    "export_job_done": {},
+    "upload_video": {},
+    "upload_error": {},
+    "upload_job_done": {},
+    "vodbot_error": {
+      "avatar_url": "https://cdn.discordapp.com/emojis/1065854983548981311.webp",
+      "username": "VodBot ERROR",
+      "url": "https://discord.com/api/webhooks/<channel-id>/<webhook-id>"
+    },
+
+    "enable": true,
+    "message": "",
+    "avatar_url": "https://github.com/FriendTeamInc/VodBot/raw/main/assets/logo.png",
+    "username": "VodBot",
+    "url": "https://discord.com/api/webhooks/<channel-id>/<webhook-id>"
+  },
 	
 	"directories": {
 		"vods":      "/mnt/archive/vods",
