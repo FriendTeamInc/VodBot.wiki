@@ -130,97 +130,97 @@ Places where VodBot will write or read important info to or from. It's recommend
 # Example Config File
 ```json
 {
-	"channels": [
-		{
-			"username": "notquiteapex",
-			"save_vods": false,
-			"save_clips": true,
-			"save_chat": true
-		}
-	],
-	
-	"pull": {
+  "channels": [
+    {
+      "username": "notquiteapex",
+      "save_vods": false,
+      "save_clips": true,
+      "save_chat": true
+    }
+  ],
+  
+  "pull": {
     "save_vods": true,
     "save_clips": true,
-		"save_chat": true,
+    "save_chat": true,
 
-		"gql_client": "kimne78kx3ncx6brgo4mv6wki5h1ko"
-	},
-	
-	"chat": {
-		"export_format": "YTT",
-		"message_display_time": 10,
-		"randomize_uncolored_names": true,
-		
-		"ytt_align": "left", "ytt_anchor": 6,
-		"ytt_position_x": 0, "ytt_position_y": 100
-	},
-	
-	"stage": {
-		"timezone": "-0400",
-		
-		"description_macros": {
-			"captions": "Want to see stream chat? ► Enable closed captions w/ 'English - Chat'.",
-			"watch": "Watch streams live ► {links}",
-			"content": "Watch our content ► https://youtube.friendteam.biz",
-			"archive": "Watch past streams ► https://archive.friendteam.biz",
-			"discord": "Join the FTI Discord ► https://discord.friendteam.biz",
-			"vodbot": "Archived by VodBot ► https://vodbot.friendteam.biz",
-			"e": "on {date}.\n\n{captions}\n\n{watch}\n{content}\n{archive}\n{discord}\n\n{vodbot}"
-		},
-		
-		"delete_on_export": true,
-		"delete_on_upload": true
-	},
-	
-	"export": {
-		"ffmpeg_loglevel": "warning",
-		
-		"chat_enable": true,
-		"video_enable": true,
-		"thumbnail_enable": true
-	},
-	
-	"upload": {
-		"client_path": "/home/apex/.vodbot/yt-client.json",
-		"session_path": "/home/apex/.vodbot/yt-session.json",
+    "gql_client": "kimne78kx3ncx6brgo4mv6wki5h1ko"
+  },
+  
+  "chat": {
+    "export_format": "YTT",
+    "message_display_time": 10,
+    "randomize_uncolored_names": true,
+    
+    "ytt_align": "left", "ytt_anchor": 6,
+    "ytt_position_x": 0, "ytt_position_y": 100
+  },
+  
+  "stage": {
+    "timezone": "-0400",
+    
+    "description_macros": {
+      "captions": "Want to see stream chat? ► Enable closed captions w/ 'English - Chat'.",
+      "watch": "Watch streams live ► {links}",
+      "content": "Watch our content ► https://youtube.friendteam.biz",
+      "archive": "Watch past streams ► https://archive.friendteam.biz",
+      "discord": "Join the FTI Discord ► https://discord.friendteam.biz",
+      "vodbot": "Archived by VodBot ► https://vodbot.friendteam.biz",
+      "e": "on {date}.\n\n{captions}\n\n{watch}\n{content}\n{archive}\n{discord}\n\n{vodbot}"
+    },
+    
+    "delete_on_export": true,
+    "delete_on_upload": true
+  },
+  
+  "export": {
+    "ffmpeg_loglevel": "warning",
+    
+    "chat_enable": true,
+    "video_enable": true,
+    "thumbnail_enable": true
+  },
+  
+  "upload": {
+    "client_path": "/home/apex/.vodbot/yt-client.json",
+    "session_path": "/home/apex/.vodbot/yt-session.json",
 
     "chunk_size": 262144,
-		
-		"chat_enable": true,
-		"thumbnail_enable": true
-	},
-	
-	"thumbnail": {
-		"enable": true,
-		
-		"canvas_width": 1280, "canvas_height": 720,
-		"screenshot_position": { "x":300,"y":0 },
-		"cover_position": { "x":0,"y":0 },
-		"cover_filepath": "cover.png",
-		
-		"text_position": { "x":450,"y":10 },
-		"text_size": "160",
-		"text_font": "Ubuntu-BI.ttf",
-		
-		"head_order": [ 14,15,16,17,13,12,11,10, 0,1,2,3,4,5,6,7,8,9 ],
-		"head_positions": [
-			{"x":290, "y":435, "s":2}
-		],
-		"heads": {
-			"apex":   { "ox": 92,  "oy": 130, "s": 1, "filepath": "heads\\apex.png" },
-		},
-		
-		"game_position": { "x":230, "y":120 },
-		"games": {
-			"minecraft": { "ox": 213, "oy": 120, "s": 1, "filepath": "games\\mchc.png" },
-			"dorffort":  { "ox": 237, "oy": 95,  "filepath": "games\\dorffort.png" },
-			"tboi-rep":  { "ox": 231, "oy": 130, "filepath": "games\\tboirep.png" },
-			"noita":     { "ox": 172, "oy": 115, "filepath": "games\\noita.png" },
-			"celeste":   { "ox": 155, "oy": 125, "filepath": "games\\celeste.png" },
-			"openfort":  { "ox": 177, "oy": 125, "filepath": "games\\openfortress.png" }
-		}
-	},
+    
+    "chat_enable": true,
+    "thumbnail_enable": true
+  },
+  
+  "thumbnail": {
+    "enable": true,
+    
+    "canvas_width": 1280, "canvas_height": 720,
+    "screenshot_position": { "x":300,"y":0 },
+    "cover_position": { "x":0,"y":0 },
+    "cover_filepath": "cover.png",
+    
+    "text_position": { "x":450,"y":10 },
+    "text_size": "160",
+    "text_font": "Ubuntu-BI.ttf",
+    
+    "head_order": [ 14,15,16,17,13,12,11,10, 0,1,2,3,4,5,6,7,8,9 ],
+    "head_positions": [
+      {"x":290, "y":435, "s":2}
+    ],
+    "heads": {
+      "apex":   { "ox": 92,  "oy": 130, "s": 1, "filepath": "heads\\apex.png" },
+    },
+    
+    "game_position": { "x":230, "y":120 },
+    "games": {
+      "minecraft": { "ox": 213, "oy": 120, "s": 1, "filepath": "games\\mchc.png" },
+      "dorffort":  { "ox": 237, "oy": 95,  "filepath": "games\\dorffort.png" },
+      "tboi-rep":  { "ox": 231, "oy": 130, "filepath": "games\\tboirep.png" },
+      "noita":     { "ox": 172, "oy": 115, "filepath": "games\\noita.png" },
+      "celeste":   { "ox": 155, "oy": 125, "filepath": "games\\celeste.png" },
+      "openfort":  { "ox": 177, "oy": 125, "filepath": "games\\openfortress.png" }
+    }
+  },
 
   "webhooks": {
     "pull_vod": {},
@@ -245,14 +245,14 @@ Places where VodBot will write or read important info to or from. It's recommend
     "username": "VodBot",
     "url": "https://discord.com/api/webhooks/<channel-id>/<webhook-id>"
   },
-	
-	"directories": {
-		"vods":      "/mnt/archive/vods",
-		"clips":     "/mnt/archive/clips",
-		"temp":      "/mnt/scratch/vodbot/temp",
-		"stage":     "/home/apex/.vodbot/stage",
-		"thumbnail": "/home/apex/.vodbot/thumbnail"
-	}
+  
+  "directories": {
+    "vods":      "/mnt/archive/vods",
+    "clips":     "/mnt/archive/clips",
+    "temp":      "/mnt/scratch/vodbot/temp",
+    "stage":     "/home/apex/.vodbot/stage",
+    "thumbnail": "/home/apex/.vodbot/thumbnail"
+  }
 }
 ```
 
