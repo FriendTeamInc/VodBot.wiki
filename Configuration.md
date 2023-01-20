@@ -48,6 +48,7 @@ This section is related to the stage function of VodBot, where information on vi
 ## Export
 Below are settings specific to the `vodbot export` use case, for exporting staged data to video, caption, and thumbnail files.
 * `ffmpeg_loglevel`: a string of logging output level of FFmpeg. Can be "trace", "debug", "verbose", "info", "warning", "error", "fatal", "panic", and "quiet". Default is "warning".
+* `ffmpeg_stderr`: a string, a file location of where FFmpeg should pipe its log output (stderr) to. If empty, it will log to "/dev/null". Default is "/dev/null" (or whatever is equivalent on your system).
 * `video_enable`: a boolean, a toggle for if videos should be exported from staged data. Default is true.
 * `chat_enable`: a boolean, a toggle for if chat logs should be exported from staged data. Default is true.
 * `thumbnail_enable`: a boolean, a toggle for if thumbnails should be exported from staged data. Default is true.
