@@ -70,7 +70,7 @@ This section is related to generating video thumbnails with VodBot.
 * `cover_filepath`: a string, a path relative to the thumbnail directory (see below) of an image.
 * `text_position`: a ThumbnailPosition, a position of the text on the canvas.
 * `text_font`: a string, a path to a TrueType font. This can be a relative or absolute path. If the path is relative, then locations are checked in this order: 1. Thumbnail directory, 2. System locations, 3. Path relative to execution (not recommended for use).
-* `text_size`: an integer, the pointsize of the font to use when printing text to the canvas.
+* `text_size`: an integer, the pointsize of the font to use when printing text to the canvas. Defaults to 48.
 * `head_positions`: a list of ThumbnailPosition, each entry is a position of a head on the canvas.
 * `head_order`: a list of integers, each entry is dictating what position should be filled first, also dictating the order of layering of heads (example: a list of [0, 2, 1] will place heads at positions 0, 2, and 1 in that order with heads placed first being underneath heads placed last).
 * `heads`: a dictionary of ThumbnailIcons (see below), each entry has a key (head name) and ThumbnailIcon object, dictating details of the head icon image. The head name is used for asking about what heads are desired on the canvas during the staging process.
@@ -90,7 +90,7 @@ This is an object describing an image and its properties. These properties are a
 * `ox`: an integer, the origin point of the image on the x axis. Images are scaled away from this location. Defaults to 0.
 * `oy`: an integer, the origin point of the image on the y axis. Images are scaled away from this location. Defaults to 0.
 * `s`: an integer, an integer, this is the scale of the image in question, gets multiplied by the scale of the icon if relevant. Defaults to 1.
-* `filepath`: a string, a path relative to the thumbnail directory (see below) of an image.
+* `filepath`: a string, a path relative to the thumbnail directory (see below) of an image. Defaults to an empty string.
 
 ### Webhooks
 VodBot can send webhooks to Discord after certain events complete or happen. Settings in this section are used as default for each webhook if not defined in the individual configuration.

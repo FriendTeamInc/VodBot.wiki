@@ -1,8 +1,6 @@
 A page for miscellaneous things about VodBot that might be useful!
 
 # Raw Chat Format
-VodBot stores chatlogs in a specific format with the extension `.chat` that (in theory) should be relatively small and easy to compress. While not intended to be human readable, certain aspects can be read relatively easily. This section describes how the file is formatted for use in other programs. Each `.chat` file is delimited by newline characters, null characters, and semicolons.
+VodBot stores chatlogs with the extension `.chat` alongside VODs and `.meta` files. Despite the different extension, these are simply JSON files. There are two different top-level sections, "users" and "msgs". The first is an array of objects that describe display names and name color. The second is an array of objects that describe each message with a user referred to by index (of the first list), the time offset in seconds from the start of the stream and when the message was sent, and the message itself. This is the standard structure of "raw" chat logs, and can be useful if you want to do something with the files yourself.
 
-The first line is the preamble, and describes each unique chat user, with their display name and color. Each user in the preamble is delimited by null characters and info about each user is delimited by a semicolon. The order of the users in the preamble corresponds to an index that gets used in every chat message to indicate which user said what.
-
-Every line after the preamble is a message with info; an offset from the start of the stream in seconds, an integer describing the state of the message (published = 0, unpublished = 1, pending review = 2, possible spam = 3, and deleted = 4), an integer describing what user said the message (from preamble), and the message itself. Each element just described is delimited by a semicolon, and is in the same order every line.
+# 
