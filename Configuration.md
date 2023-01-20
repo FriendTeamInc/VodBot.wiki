@@ -33,9 +33,8 @@ Info on the various formats VodBot supports:
 * REMOVED/UNIMPLEMENTED AS OF 1.1. RealText is a markup language style of subtitles, and can be read about [here](http://sites.mpc.com.br/ric/realtext/RealText_tutor.html). It generally has the smallest filesize and preserves chat name colors.
 * REMOVED/UNIMPLEMENTED AS OF 1.1. SAMI (or Synchronized Accessible Media Interchange) is another markup language for subtitles, you can read about it [here](https://docs.microsoft.com/en-us/previous-versions/windows/desktop/dnacc/understanding-sami-1.0). It is a useful alternative if RealText is not supported for whatever reason.
 
-
 ### Stage
-
+This section is related to the stage function of VodBot, where information on videos is set up and recordered for use with exporting or uploading.
 * `timezone`: a string, timezone of the VODs/Clips, used for description formatting. Must be a UTC string like '+0000' or '-0530'.
 * `description_macros`: a dictionary of strings that can be formatted with special predefined strings, or other strings from the dictionary. The predefined strings are described below.
     * `date`: The date the stream started, formatted as year/month/day.
@@ -47,7 +46,7 @@ Info on the various formats VodBot supports:
 * `delete_on_upload`: a boolean switch for if staged data should be deleted on a successful upload. By default, this value is true.
 
 ### Export
-
+Below are settings specific to the `vodbot export` use case, for exporting staged data to video, caption, and thumbnail files.
 * `ffmpeg_loglevel`: a string of logging output level of ffmpeg. Can be "trace", "debug", "verbose", "info", "warning", "error", "fatal", "panic", and "quiet". Default is "warning".
 * `video_enable`: a boolean, a toggle for if videos should be exported from staged data. Default is true.
 * `chat_enable`: a boolean, a toggle for if chat logs should be exported from staged data. Default is true.
@@ -57,41 +56,41 @@ Info on the various formats VodBot supports:
 Below are settings specific to the `vodbot upload` use case. VodBot upload cannot function without the correct client JSON, as described for `client_path`, which is not provided by VodBot.
 * `chat_enable`: a boolean, a toggle for if chat logs should be uploaded from staged data. Default is true.
 * `thumbnail_enable`: a boolean, a toggle for if thumbnails should be uploaded from staged data. Default is true.
-* `client_path`: a string, the full path to the Google Client OAuth 2.0 JSON, a file with credentials that allow VodBot to use Google's API.
-* `session_path`: a string, the full path to where VodBot should store it's session JSON data, a file with credentials that allows VodBot to act on your behalf to upload YouTube content.
+* `client_path`: a string, the full path to the Google Client OAuth 2.0 JSON, a file with credentials that allow VodBot to use Google's API. Defaults to "~/.vodbot/yt-client.json".
+* `session_path`: a string, the full path to where VodBot should store it's session JSON data, a file with credentials that allows VodBot to act on your behalf to upload YouTube content. Defaults to "~/.vodbot/yt-session.json".
 * `chunk_size`: an integer, the size of data that VodBot uploads at a time to YouTube. Must be a minimum of 262144, but is recommended to be some larger multiple of this value. Default is 262144.
 
 ### Thumbnail
-
-* `enable`: 
-* `canvas_width`: 
-* `canvas_height`: 
-* `screenshot_position`: 
-* `cover_position`: 
-* `cover_filepath`: 
-* `text_position`: 
-* `text_font`: 
-* `text_size`: 
-* `head_positions`: 
-* `head_order`: 
-* `heads`: 
-* `game_position`: 
-* `games`: 
+This section is related to generating video thumbnails with VodBot. 
+* `enable`: a boolean, a toggle for whether thumbnails should be asked about when staging data. Defaults to false.
+* `canvas_width`: an integer, the width of the canvas that everything gets drawn onto, and thus the width of the finalized thumbnail. Defaults to 1280.
+* `canvas_height`: an integer, the height of the canvas that everything gets drawn onto, and thus the height of the finalized thumbnail. Defaults to 720.
+* `screenshot_position`: a ThumbnailPosition (see below), position of the screenshot on the canvas.
+* `cover_position`: a ThumbnailPosition, position of the cover image on the canvas
+* `cover_filepath`: a string, a path relative to the thumbnail directory (see below) of an image.
+* `text_position`: a ThumbnailPosition, a position of the text on the canvas.
+* `text_font`: a string, a path to a TrueType font. This can be a relative or absolute path. If the path is relative, then locations are checked in this order: 1. Thumbnail directory, 2. System locations, 3. Path relative to execution (not recommended for use).
+* `text_size`: an integer, the pointsize of the font to use when printing text to the canvas.
+* `head_positions`: a list of ThumbnailPosition, each entry is a position of a head on the canvas.
+* `head_order`: a list of integers, each entry is dictating what position should be filled first, also dictating the order of layering of heads (example: a list of [0, 2, 1] will place heads at positions 0, 2, and 1 in that order with heads placed first being underneath heads placed last).
+* `heads`: a dictionary of ThumbnailIcons (see below), each entry has a key (head name) and ThumbnailIcon object, dictating details of the head icon image. The head name is used for asking about what heads are desired on the canvas during the staging process.
+* `game_position`: a ThumbnailPosition, a position of the game icon on the canvas.
+* `games`: a dictionary of ThumbnailIcons, each entry has a key (game name) and ThumbnailIcon object, dictating details of the game icon image. The game name is used for asking about what game is desired on the canvas during the staging process.
 
 #### ThumbnailPosition
-
-* `x`: 
-* `y`: 
-* `ox`: 
-* `oy`: 
-* `s`: 
+This is an object describing how an image should be positioned in a thumbnail.
+* `x`: an integer, the absolute position of the image on the x axis, inside the canvas. Defaults to 0.
+* `y`: an integer, the absolute position of the image on the y axis, inside the canvas. Defaults to 0.
+* `ox`: an integer, the origin point of the image on the x axis. Images are scaled away from this location. Defaults to 0.
+* `oy`: an integer, the origin point of the image on the y axis. Images are scaled away from this location. Defaults to 0.
+* `s`: an integer, this is the scale of the image in question, gets multiplied by the scale of the icon if relevant. Defaults to 1.
 
 #### ThumbnailIcon
-
-* `ox`: 
-* `oy`: 
-* `s`: 
-* `filepath`: 
+This is an object describing an image and its properties. These properties are also affected by the position object related to it (example: ox of the icon is added to the ox of the position, scale of the position is multiplied by the scale of the icon, etc).
+* `ox`: an integer, the origin point of the image on the x axis. Images are scaled away from this location. Defaults to 0.
+* `oy`: an integer, the origin point of the image on the y axis. Images are scaled away from this location. Defaults to 0.
+* `s`: an integer, an integer, this is the scale of the image in question, gets multiplied by the scale of the icon if relevant. Defaults to 1.
+* `filepath`: a string, a path relative to the thumbnail directory (see below) of an image.
 
 ### Webhooks
 VodBot can send webhooks to Discord after certain events complete or happen. Settings in this section are used as default for each webhook if not defined in the individual configuration.
@@ -183,8 +182,8 @@ Places where VodBot will write or read important info to or from. It's recommend
 	},
 	
 	"upload": {
-		"client_path": "C:\\Users\\Apex\\.vodbot\\yt-client.json",
-		"session_path": "C:\\Users\\Apex\\.vodbot\\yt-session.json",
+		"client_path": "/home/apex/.vodbot/yt-client.json",
+		"session_path": "/home/apex/.vodbot/yt-session.json",
 
     "chunk_size": 262144,
 		
