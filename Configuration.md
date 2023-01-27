@@ -12,10 +12,14 @@ This is a list of JSON objects that each contain the following elements:
 
 ## Pull
 This section is related to the pulling of content from Twitch, specifically how the content is pulled and what content is pulled.
-* `save_vods`: a boolean, a master toggle for whether VODs will be pulled for any channel.
-* `save_clips`: a boolean, a master toggle for whether Clips will be pulled for any channel.
-* `save_chat`: a boolean, a master toggle for whether chat logs will be pulled for any channel.
-* `gql_client`: a string, controls the client ID for the GQL API calls under the hood. Do not change unless you know what you're doing.
+* `save_vods`: a boolean, a master toggle for whether VODs will be pulled for any channel. Defaults to true.
+* `save_clips`: a boolean, a master toggle for whether Clips will be pulled for any channel. Defaults to true.
+* `save_chat`: a boolean, a master toggle for whether chat logs will be pulled for any channel. Defaults to true.
+* `gql_client`: a string, controls the client ID for the GQL API calls under the hood. Do not change unless you know what you're doing. Defaults to "kimne78kx3ncx6brgo4mv6wki5h1ko".
+* `max_workers`: an integer, number of threads that can concurrently work to download files from Twitch. Defaults to the number of cores on the machine (or 1 in cases where that can't be measured).
+* `chunk_size`: an integer, number of bytes to stream-write to temporary video files at a time. Defaults to 1024 bytes.
+* `connection_retries`: an integer, how many times the download connection should be retried before giving up. Defaults to 5 retries.
+* `connection_timeout`: a float, seconds before the download connection should time out and should be tried again. Defaults to 5 seconds.
 
 ## Chat
 When possible, VodBot will add chat logs from the stream to the video as subtitles in a separate file (or uploaded to YouTube with the video).
