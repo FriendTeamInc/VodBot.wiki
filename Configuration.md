@@ -128,7 +128,7 @@ Each webhook can be individually configured with the same settings as described 
 Places where VodBot will write or read important info to or from. It's recommended the VOD and Clip directories be on a multidisk array for safe keeping, as these files are massive. The stage and temp directory are recommended to be placed in a scratch directory, since files are written and erased from there a lot. The thumbnail directory is for holding useful assets for generating thumbnails VodBot will make the directories if they are not present.
 * `vods`: Full path to where VOD files are stored. This should be a safe place!
 * `clips`: Full path to where Clip files are stored. This should be a safe place!
-* `temp`: Full path to where VodBot will store sections of video during either the download or upload process, as well as other temporary files like chat logs and thumbnails. It is recommended this path is on a scratch storage device.
+* `temp`: Full path to where VodBot will store sections of video during either the download or upload process, as well as other temporary files like chat logs and thumbnails. It is recommended this path is on a scratch storage device like an SSD or ramdisk.
 * `stage`: Full path to where VodBot will store text files of StageData, for use in exporting/uploading videos.
 * `thumbnail`: Full path to where thumbnail files are stored. This path is prepended to any filepath related to thumbnail files.
 
