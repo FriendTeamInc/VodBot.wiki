@@ -15,7 +15,7 @@ This section is related to the pulling of content from Twitch, specifically how 
 * `save_vods`: a boolean, a master toggle for whether VODs will be pulled for any channel. Defaults to true.
 * `save_clips`: a boolean, a master toggle for whether Clips will be pulled for any channel. Defaults to true.
 * `save_chat`: a boolean, a master toggle for whether chat logs will be pulled for any channel. Defaults to true.
-* `gql_client`: a string, controls the client ID for the GQL API calls under the hood. Do not change unless you know what you're doing. Defaults to "kimne78kx3ncx6brgo4mv6wki5h1ko".
+* `gql_client`: a string, controls the client ID for the GQL API calls under the hood. Do not change unless you know what you're doing. Defaults to "kd1unb4b3q4t58fwlpcbzcbnm76a8fp"[^1].
 * `max_workers`: an integer, number of threads that can concurrently work to download files from Twitch. Defaults to the number of cores on the machine (or 1 in cases where that can't be measured).
 * `chunk_size`: an integer, number of bytes to stream-write to temporary video files at a time. Defaults to 1024 bytes.
 * `connection_retries`: an integer, how many times the download connection should be retried before giving up. Defaults to 5 retries.
@@ -149,7 +149,7 @@ Places where VodBot will write or read important info to or from. It's recommend
     "save_clips": true,
     "save_chat": true,
 
-    "gql_client": "kimne78kx3ncx6brgo4mv6wki5h1ko"
+    "gql_client": "kd1unb4b3q4t58fwlpcbzcbnm76a8fp"
   },
   
   "chat": {
@@ -262,3 +262,5 @@ Places where VodBot will write or read important info to or from. It's recommend
 ```
 
 I use VodBot on Linux, so these paths are POSIX based, but Windows paths must have all backslashes replaced with double backslashes. (i.e. the path `C:\Users\Apex\Desktop\` should be written as `"C:\\Users\\Apex\\Desktop\\"` in the JSON)
+
+[^1]: NOTE: On or around May 4, 2023, Twitch silently adjusted some permission settings with the old client ID, "kimne78kx3ncx6brgo4mv6wki5h1ko", which prevented it from working in many scenarios. Old versions of VodBot made use of this old client ID and used it as the default. If you are experiencing issues with GQL requests, it is highly recommended that you switch to the new default client ID.
